@@ -2,7 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ProfileRow, ProfileUpdate } from '@/types/database';
 
 export class ProfileRepository {
-  constructor(private readonly supabase: SupabaseClient<never>) {}
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  constructor(private readonly supabase: SupabaseClient<any>) {}
 
   async findByUserId(userId: string): Promise<ProfileRow | null> {
     const { data, error } = await this.supabase
