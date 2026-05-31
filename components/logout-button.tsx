@@ -10,6 +10,8 @@ export function LogoutButton() {
   const logout = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
+    // 서버 컴포넌트 세션 상태를 즉시 갱신 후 이동
+    router.refresh();
     router.push('/auth/login');
   };
 
